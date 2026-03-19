@@ -52,6 +52,8 @@ uuid = { version = "1", features = ["v4", "serde"] }
 
 # Directories
 dirs = "5"
+glob = "0.3"
 
 [dev-dependencies]
 tempfile = "3"
+glob = "0.3"

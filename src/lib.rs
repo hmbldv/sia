@@ -26,3 +26,10 @@ pub use output::{EvalOutput, HypothesisOutput, OutputFormat};
 pub use retry::{retry_with_backoff, HypothesisRetryStrategy, RetryConfig};
 pub use security::{SecurityAuditResult, SecurityChecker};
 pub use validator::{ChangeValidator, FileType, Regression};
+
+// Level 3: Multi-target coordination
+pub mod multi_target;
+
+pub use multi_target::{
+    CoordinationMode, DependencyGraph, MultiTargetConfig, MultiTargetResult, TargetResult,
+};
