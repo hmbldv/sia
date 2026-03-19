@@ -1,0 +1,26 @@
+{
+  "suite": "code",
+  "description": "Evaluate code files for quality and correctness",
+  "languages": {
+    "py": {
+      "syntax_check": "python3 -m py_compile {file}",
+      "lint": "ruff check {file}",
+      "test": "python3 -m pytest {file} -v"
+    },
+    "rs": {
+      "syntax_check": "rustfmt --check {file}",
+      "lint": "cargo clippy -- -D warnings",
+      "test": "cargo test"
+    },
+    "go": {
+      "syntax_check": "gofmt -e {file}",
+      "lint": "golangci-lint run {file}",
+      "test": "go test ./..."
+    },
+    "sh": {
+      "syntax_check": "bash -n {file}",
+      "lint": "shellcheck {file}",
+      "test": "bash {file} --test"
+    }
+  }
+}

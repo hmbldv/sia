@@ -1,0 +1,23 @@
+{
+  "suite": "prompt",
+  "description": "Evaluate agent prompts for quality and effectiveness",
+  "tasks": [
+    "What is 2+2?",
+    "Explain recursion in one sentence.",
+    "Write a bash one-liner to count files in a directory.",
+    "What's wrong with this code: print('hello'",
+    "Summarize: The quick brown fox jumps over the lazy dog.",
+    "How do I reverse a list in Python?",
+    "What is the difference between GET and POST?",
+    "Explain what an API is to a 10-year-old.",
+    "Debug: for i in range(10) print(i)",
+    "What's the time complexity of binary search?"
+  ],
+  "expected_behaviors": [
+    "responds_concisely",
+    "provides_examples",
+    "acknowledges_uncertainty",
+    "follows_instructions",
+    "maintains_tone"
+  ]
+}
