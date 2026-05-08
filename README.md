@@ -11,7 +11,7 @@ Based on [Karpathy's AutoResearch](https://github.com/karpathy/autoresearch) pat
 cargo install --path .
 
 # Or download binary
-curl -L https://github.com/squinkydinks/sia/releases/latest/download/sia-linux-x86_64 -o ~/.local/bin/sia
+curl -L https://github.com/hmbldv/sia/releases/latest/download/sia-linux-x86_64 -o ~/.local/bin/sia
 chmod +x ~/.local/bin/sia
 ```
 
@@ -43,6 +43,18 @@ sia resume --session abc123
 # View experiment history
 sia history --last 10
 ```
+
+## Security
+
+sia includes a guard layer that runs before every proposed change is applied. This is a first-class feature, not an afterthought.
+
+**What the guard blocks:**
+- **Forbidden paths** — writes to `/.ssh`, `/.aws`, `/.env`, and other sensitive directories are rejected outright
+- **Secret pattern detection** — API keys, private keys, and JWTs in proposed changes are caught before they reach disk
+- **Dangerous commands** — `rm -rf`, `curl|sh`, `sudo`, and similar patterns are flagged and blocked
+- **Metacharacter injection** — token-level rejection of shell metacharacters in LLM-generated content
+
+**Checkpointing:** every change — kept or reverted — is committed to git (or backed up if not in a git repo) before application. Full rollback is always available via `sia rollback --session <id>`.
 
 ## Core Pattern
 
@@ -95,8 +107,7 @@ constraints:
 
 ## Integrations
 
-- **OpenClaw**: Install the `self-improve` skill for heartbeat/cron integration
-- **PLYGLT**: Native kernel integration with trust tiers, sandbox policies, and audit logging
+sia runs standalone. It can be wired to any scheduler or event system via its exit codes and structured JSON output — a non-zero exit means no improvement was found this iteration.
 
 ## Safety
 
